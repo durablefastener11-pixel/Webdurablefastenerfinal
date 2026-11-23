@@ -2182,8 +2182,7 @@ society and future.
     </div>
   </div>
 </FullScreenSection>
-
- <FullScreenSection id="our-team-2" className="bg-[#0A0A0F] py-16 sm:py-20">
+<FullScreenSection id="our-team-2" className="bg-[#0A0A0F] py-16 sm:py-20">
   <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
     <SectionHeader
       badge="The Execution Force"
@@ -2193,28 +2192,31 @@ society and future.
 
     {/* 3-column grid on desktop, 2 on tablet, 1 on mobile */}
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-8 max-w-5xl mx-auto justify-items-center">
+      
       <EmployeeCard
         name="Ms. Hasti"
         role="Office Executive"
         delay={0.2}
-        image="/hasti.png"
+        image={new URL('/hasti.png', import.meta.url).href}
       />
+      
       <EmployeeCard
         name="Ms. Yagni"
         role="Office Executive"
         delay={0.3}
-        image="/yagni.png"
+        image={new URL('/yagni.png', import.meta.url).href}
       />
+      
       <EmployeeCard
-        name="Ms.Hemanshi"                    // <-- NEW EMPLOYEE
-        role="Office Executive"            // change role if needed
+        name="Ms. Hemanshi"
+        role="Office Executive"
         delay={0.4}
-        image="/hemanshi.png"                  // <-- add /public/hemanshi.png
+        image={new URL('/hemanshi.png', import.meta.url).href}
       />
+      
     </div>
   </div>
 </FullScreenSection>
-
 
        
           {/* ==================== TESTIMONIALS ==================== */} 
