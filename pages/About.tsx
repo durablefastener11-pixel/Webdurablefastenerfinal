@@ -2183,15 +2183,38 @@ society and future.
   </div>
 </FullScreenSection>
 
-<FullScreenSection id="our-team-2" className="bg-[#0A0A0F] py-16 sm:py-20">
+ <FullScreenSection id="our-team-2" className="bg-[#0A0A0F] py-16 sm:py-20">
   <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-    <SectionHeader badge="The Execution Force" title="Meet Our" highlight="Expert Team" />
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 sm:gap-8 mt-8 max-w-4xl mx-auto">
-      <EmployeeCard name="Ms. Hasti" role="Office Executive" delay={0.3} image={hastiImg} />
-      <EmployeeCard name="Ms. Yagni" role="Office Executive" delay={0.35} image={yagniImg} />
+    <SectionHeader
+      badge="The Execution Force"
+      title="Meet Our"
+      highlight="Expert Team"
+    />
+
+    {/* 3-column grid on desktop, 2 on tablet, 1 on mobile */}
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-8 max-w-5xl mx-auto justify-items-center">
+      <EmployeeCard
+        name="Ms. Hasti"
+        role="Office Executive"
+        delay={0.2}
+        image="/hasti.png"
+      />
+      <EmployeeCard
+        name="Ms. Yagni"
+        role="Office Executive"
+        delay={0.3}
+        image="/yagni.png"
+      />
+      <EmployeeCard
+        name="Ms.Hemanshi"                    // <-- NEW EMPLOYEE
+        role="Office Executive"            // change role if needed
+        delay={0.4}
+        image="/hemanshi.png"                  // <-- add /public/hemanshi.png
+      />
     </div>
   </div>
 </FullScreenSection>
+
 
        
           {/* ==================== TESTIMONIALS ==================== */} 
