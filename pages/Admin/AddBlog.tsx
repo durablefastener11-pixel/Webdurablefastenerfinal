@@ -771,7 +771,14 @@ const BlockEditor: React.FC<{
         </div>
         <button type="button" onClick={() => onRemove(block.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#fca5a5', padding: 3 }} className="hover:text-red-500 transition-colors"><Trash2 size={14}/></button>
       </div>
-
+<div>
+  <label>Publish Date</label>
+  <input
+    type="date"
+    value={formData.created_at?.slice(0, 10) || ''}
+    onChange={e => setFormData({ ...formData, created_at: e.target.value })}
+  />
+</div>
       {/* ─── TEXT BLOCK ─── */}
       {block.type === 'text' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -1030,6 +1037,7 @@ const BlockEditor: React.FC<{
                   <Trash2 size={14}/>
                 </button>
               </div>
+
               
               <input 
                 className={inp} 
@@ -1191,12 +1199,13 @@ const AddBlog = () => {
 
       const slug = generateSlug(formData.title);
 
-      const payload = { 
-        ...formData, 
-        slug: slug,
-        image_url: finalImageUrl, 
-        content: JSON.stringify(blocks) 
-      };
+   const payload = {
+  ...formData,
+  slug,
+  image_url: finalImageUrl,
+  content: JSON.stringify(blocks),
+  created_at: formData.created_at || new Date().toISOString(),
+};
 
       const { error } = isEditing
         ? await supabase.from('blogs').update(payload).eq('id', id)
