@@ -1,15 +1,5 @@
-import fetch from 'node-fetch';
-
-// ✅ Vercel Serverless Function
+// Vercel Serverless Function using Places API (New)
 export default async function handler(req, res) {
-  // CORS headers
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
-
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
   }
@@ -18,45 +8,49 @@ export default async function handler(req, res) {
   const PLACE_ID = "ChIJr-Xe6gXLWTkR_HMq1UxmLzE";
 
   if (!API_KEY) {
-    return res.status(500).json({
-      error: "Missing API Key",
-      details: "GOOGLE_API_KEY not set in Vercel Environment Variables"
-    });
+    return res.status(500).json({ error: "GOOGLE_API_KEY not set in Vercel" });
   }
 
   try {
-    const url =
-      `https://maps.googleapis.com/maps/api/place/details/json` +
-      `?place_id=${PLACE_ID}` +
-      `&fields=name,rating,user_ratings_total,reviews` +
-      `&language=en` +
-      `&key=${API_KEY}`;
-
-    const response = await fetch(url);
+    const response = await fetch(
+      `https://places.googleapis.com/v1/places/${PLACE_ID}?languageCode=en`,
+      {
+        headers: {
+          "X-Goog-Api-Key": API_KEY,
+          "X-Goog-FieldMask": "rating,userRatingCount,reviews",
+        },
+      }
+    );
     const data = await response.json();
 
-    if (!data.result) {
-      return res.status(502).json({
-        error: "No result from Google",
-        google_status: data.status,
-        raw: data
+    if (!response.ok) {
+      // 500, not 502, so Cloudflare does not hide Google's message
+      return res.status(500).json({
+        error: "Google request failed",
+        google_status: data.error?.status,
+        message: data.error?.message,
       });
     }
 
-    // ✅ Frontend ke saath match karta format
+    // Same format the React component already reads
+    const reviews = (data.reviews || []).map((r) => ({
+      author_name: r.authorAttribution?.displayName || "Google user",
+      profile_photo_url: r.authorAttribution?.photoUri || "",
+      author_url: r.authorAttribution?.uri || "",
+      relative_time_description: r.relativePublishTimeDescription || "",
+      rating: r.rating || 0,
+      text: r.text?.text || "",
+    }));
+
+    res.setHeader("Cache-Control", "s-maxage=21600");
     return res.status(200).json({
       result: {
-        reviews: data.result.reviews || [],
-        rating: data.result.rating || 4.9,
-        total: data.result.user_ratings_total || 0,
+        reviews,
+        rating: data.rating || 0,
+        total: data.userRatingCount || 0,
       },
-      cachedAt: new Date().toISOString()
     });
-
   } catch (error) {
-    return res.status(500).json({
-      error: "Server error",
-      details: error.message
-    });
+    return res.status(500).json({ error: "Server error", details: error.message });
   }
 }
