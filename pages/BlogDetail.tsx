@@ -238,9 +238,7 @@ const contentSections = useMemo(
               <div>
                 <p className="text-sm font-black text-zinc-900">Durable Editorial Team</p>
                 <div className="flex items-center gap-2 text-[11px] font-medium text-zinc-400">
-                  <span>{post?.created_at
-  ? new Date(post.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
-  : ''}</span>
+    <span>{new Date(post?.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
                   <span>•</span>
                   <span className="flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider"><MapPin size={10} /> Rajkot, India</span>
                 </div>
