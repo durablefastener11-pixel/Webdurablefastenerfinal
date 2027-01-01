@@ -43,7 +43,7 @@ export default function GoogleReviews() {
       }
     }
 
-    fetch("https://durablefastener.com/api/reviews")
+   fetch("/api/reviews")
       .then((res) => res.json())
       .then((data) => {
         if (data.result?.reviews) {
