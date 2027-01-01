@@ -19,7 +19,9 @@ const cleanImageUrl = (url: string): string => {
   }
   return `${R2_BASE}/${url}`;
 };
-
+{post?.created_at
+  ? new Date(post.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+  : ''}
 const Blog = () => {
   const [posts, setPosts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
