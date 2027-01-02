@@ -699,12 +699,14 @@ const AddBlog = () => {
 
       const slug = generateSlug(formData.title);
 
-      const payload = { 
-        ...formData, 
-        slug: slug,
-        image_url: finalImageUrl, 
-        content: JSON.stringify(blocks) 
-      };
+    const payload = {
+  ...fields,
+  slug,
+  image_url: finalImageUrl,
+  content: JSON.stringify(blocks),
+  // set the date only for a new blog; editing keeps the old date
+  ...(isEditing ? {} : { created_at: new Date().toISOString() }),
+};
 
       const { error } = isEditing
         ? await supabase.from('blogs').update(payload).eq('id', id)
