@@ -59,3 +59,73 @@ const Blog: React.FC = () => {
     };
 
     fetchPosts();
+    return () => { isMounted = false; };
+  }, []);
+
+  return (
+    <div className="bg-[#fafafa] min-h-screen">
+      <Helmet>
+        <title>Fastener Blog | Durable Fastener India</title>
+        <meta name="description" content="Read expert blogs on screws, fasteners, manufacturing, and industrial insights from Durable Fastener Pvt Ltd." />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://durablefastener.com/blog" />
+      </Helmet>
+
+      <header className="pt-32 pb-16 text-center px-4">
+        <h1 className="text-4xl font-bold">Durable Fastener Blog</h1>
+        <p className="text-gray-500 mt-3">Industrial insights, fastener knowledge &amp; manufacturing guides</p>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-4 pb-20">
+        {loading && <div className="flex justify-center py-20"><Loader className="animate-spin" /></div>}
+
+        {!loading && errorMessage && <p role="alert" className="text-center text-red-600 py-12">{errorMessage}</p>}
+
+        {!loading && !errorMessage && posts.length === 0 && (
+          <div className="text-center py-20">
+            <h2 className="text-xl font-bold">Fastener Industry Blogs</h2>
+            <p className="text-gray-500 mt-2">Articles about screws, fasteners, and manufacturing processes.</p>
+          </div>
+        )}
+
+        {!loading && !errorMessage && posts.length > 0 && (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {posts.map((post) => (
+              <article key={post.id} className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex flex-col">
+                <Link to={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}>
+                  <img
+                    src={post.image_url}
+                    alt={post.title || 'Durable Fastener blog image'}
+                    className="w-full h-48 object-cover rounded"
+                    loading="lazy"
+                    onError={(e) => { e.currentTarget.src = '/placeholder.jpg'; }}
+                  />
+                </Link>
+
+                <div className="mt-3 text-sm text-gray-400 flex flex-wrap gap-3">
+                  <span className="flex items-center gap-1">
+                    <Calendar size={12} />
+                    {formatBlogDate(post.created_at)}
+                  </span>
+                  <span className="flex items-center gap-1"><Clock size={12} /> 5 min read</span>
+                </div>
+
+                <h2 className="text-lg font-bold mt-2">
+                  <Link to={`/blog/${post.slug}`} className="hover:text-blue-600">{post.title}</Link>
+                </h2>
+
+                {post.excerpt && <p className="text-gray-500 text-sm mt-2">{post.excerpt}</p>}
+
+                <Link to={`/blog/${post.slug}`} className="text-blue-600 mt-3 inline-flex items-center gap-1">
+                  Read More <ChevronRight size={16} />
+                </Link>
+              </article>
+            ))}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};
+
+export default Blog;
